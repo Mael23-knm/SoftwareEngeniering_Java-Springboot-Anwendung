@@ -32,6 +32,9 @@ public class Startup {
     private static final String CUSTOMER_3 = "Werner Wein";
     private static final String CUSTOMER_4 = "Walter White";
     private static final String CUSTOMER_5 = "Wolfgang Waldmeisterbowle";
+    private static final String CUSTOMER_6 = "Mael Kouambeng";
+    private static final String CUSTOMER_7 = "Loic Manuel Njepang";
+
 
     private final ShopRepository shopRepository;
     private final OwnerRepository ownerRepository;
@@ -45,7 +48,8 @@ public class Startup {
 
     @PostConstruct
     public void init() {
-        setShopDebugData(createCoffeeShopOwner(), createCigarShopOwner());
+        System.out.println("DEBUG-MODUS: Initialisiere Testdaten...");
+        setShopDebugData(createCoffeeShopOwner(), createCigarShopOwner(), createFussballShopOwner());
     }
 
     private Owner createCoffeeShopOwner() {
@@ -71,8 +75,19 @@ public class Startup {
         ownerRepository.save(cigarShopOwner);
         return cigarShopOwner;
     }
+    private Owner createFussballShopOwner(){
+        //um Shop zu testen ohne Termin
+        final var FussballShopOwner = new Owner(
+                "Mael Kouambeng ",
+                "owner@fussball.shop",
+                "123"
 
-    private void setShopDebugData(Owner coffeeShopOwner, Owner cigarShopOwner) {
+        );
+        ownerRepository.save(FussballShopOwner);
+        return FussballShopOwner;
+    }
+
+    private void setShopDebugData(Owner coffeeShopOwner, Owner cigarShopOwner, Owner FussballShopOwner) {
         final var nineToFive = new OpeningHours(LocalTime.of(7, 0), LocalTime.of(16, 0));
         final var usualWeeklyOpeningHours = new WeeklyOpeningHours(nineToFive, nineToFive, nineToFive, nineToFive, nineToFive, null);
 
@@ -137,9 +152,22 @@ public class Startup {
                 10,
                 ""
         );
+        final var fussballShop = new Shop(
+                UUID.randomUUID(),
+                "Fussball Shop",
+                "Hey willkommen beim FußballShop. Wir sind für die Verkauf von Fußball Equipements zustandig. Wir sind die beste was die " +
+                        "Fußballsachen betrifft, mit unsere Team gebildet " +
+                        "mit mehr als 10 ex Profi bieten wir auch eine sehr gut Rat über Fußballperspective. lass dir empfohlen ! Mit fußballshop, die Fußball ist mehr als ein Sport",
+                Set.of(VideoMessenger.WHATSAPP),
+                usualWeeklyOpeningHours,
+                Set.of(Tag.of("play"),Tag.of("enjoy")),
+                true,
+                25,
+                FussballShopOwner.email()
 
+        );
         shopRepository.clear();
-        Set.of(coffeeShop, cigarShop, wineShop, wineAndCoffee)
+        Set.of(coffeeShop, cigarShop, wineShop, wineAndCoffee, fussballShop)
                 .forEach(shopRepository::save);
 
         final Collection<Appointment> coffeeShopAppointments = List.of(
@@ -149,7 +177,9 @@ public class Startup {
                 new Appointment(UUID.randomUUID(), CUSTOMER_3, VideoMessenger.ZOOM, "w.wein", LocalDateTime.now().plus(3, ChronoUnit.HOURS), Duration.ofMinutes(15)),
                 new Appointment(UUID.randomUUID(), CUSTOMER_4, VideoMessenger.TELEGRAM, "H.Berg", LocalDateTime.now().plus(2, ChronoUnit.DAYS), Duration.ofMinutes(30)),
                 new Appointment(UUID.randomUUID(), CUSTOMER_1, VideoMessenger.SKYPE, "wwod", LocalDateTime.now().plus(7, ChronoUnit.DAYS), Duration.ofMinutes(30)),
-                new Appointment(UUID.randomUUID(), CUSTOMER_5, VideoMessenger.SKYPE, "wwb", LocalDateTime.now().plus(7, ChronoUnit.DAYS), Duration.ofMinutes(30))
+                new Appointment(UUID.randomUUID(), CUSTOMER_5, VideoMessenger.SKYPE, "wwb", LocalDateTime.now().plus(7, ChronoUnit.DAYS), Duration.ofMinutes(30)),
+                new Appointment(UUID.randomUUID(), CUSTOMER_6, VideoMessenger.WHATSAPP,"0123455",LocalDateTime.now().plus(2,ChronoUnit.DAYS), Duration.ofMinutes(45)),
+                new Appointment(UUID.randomUUID(), CUSTOMER_7, VideoMessenger.FACETIME,"0156789",LocalDateTime.now().minus(2,ChronoUnit.DAYS), Duration.ofMinutes(37))
         );
         coffeeShopAppointments.forEach(a -> appointmentRepository.save(coffeeShop.id(), a));
     }
