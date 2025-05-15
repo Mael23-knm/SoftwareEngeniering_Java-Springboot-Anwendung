@@ -86,4 +86,6 @@ public class ShopBrowsing {
         return shopRepository.findById(uuid);
     }
 
+
+
 }

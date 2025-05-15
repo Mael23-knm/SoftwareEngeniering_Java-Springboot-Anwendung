@@ -5,6 +5,7 @@ import de.hda.fbi.efussgaengerzone.domain.model.shop.Shop;
 import de.hda.fbi.efussgaengerzone.domain.model.shop.Tag;
 import de.hda.fbi.efussgaengerzone.domain.model.shop.VideoMessenger;
 import de.hda.fbi.efussgaengerzone.domain.usecase.InsecurePasswordException;
+import de.hda.fbi.efussgaengerzone.domain.usecase.OwnerAlreadyExistsException;
 import de.hda.fbi.efussgaengerzone.domain.usecase.OwnerRegistration;
 import de.hda.fbi.efussgaengerzone.domain.usecase.ShopOrganization;
 import de.hda.fbi.efussgaengerzone.views.model.ShopDto;
@@ -59,9 +60,11 @@ public class RegisterShopController {
                                  @RequestParam Map<String, String> allParams) {
         Owner registeredOwner;
         try {
-            registeredOwner = ownerRegistration.register(new Owner(accountName, accountEmail, accountPassword));
+            registeredOwner = ownerRegistration.register(new Owner(accountName, accountEmail, accountPassword),shopName);
         } catch (InsecurePasswordException e) {
             return registrationView().addObject("passwordError", true);
+        }catch(OwnerAlreadyExistsException e){
+            return registrationView().addObject("emailError", true);
         }
 
         Shop shop = new Shop(UUID.randomUUID(),
@@ -77,6 +80,7 @@ public class RegisterShopController {
         shopOrganization.createShop(shop);
 
         return new ModelAndView("registerShopSuccess");
+
     }
 
 }
