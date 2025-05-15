@@ -36,18 +36,8 @@ public record ShopDto(
                 shop.minsPerCustomer()
         );
     }
-
-    /*public static List<ShopDto> fromShops(Collection<Shop> shops) {
-        return shops.stream().map(ShopDto::fromShop).toList();
-    }*/
     public static List<ShopDto> fromShops(Collection<Shop> shops) {
         return shops.stream()
-            /*    .filter(shop -> shop.name() != null && !shop.name().isBlank()) // Name muss vorhanden sein
-                .filter(shop -> shop.weeklyOpeningHours() != null &&
-                        shop.weeklyOpeningHours().stream().anyMatch(hours -> hours != null)) // Mind. eine Öffnungszeit
-                .map(ShopDto::fromShop)
-                .toList();
-    }*/
                 .filter(shop -> shop.name() != null && !shop.name().isBlank()) // Name muss vorhanden sein
                 .map(shop -> new ShopWithOpening(shop, WeekdayListDto.fromWeeklyOpeningHours(shop.weeklyOpeningHours())))
                 .filter(pair -> pair.openingHours != null && pair.openingHours.stream().anyMatch(day -> day.content() != null))
