@@ -1,0 +1,17 @@
+@startuml
+actor User
+
+User -> ShopListController: http Request
+
+alt Kein searchText oder leer
+    ShopListController -> ShopBrowsing: findAll()
+    ShopBrowsing -> ShopRepository: findPredicate(all)
+else Mit Suchbegriffen
+    ShopListController -> ShopBrowsing: findShopsByQuery(words, tags)
+    ShopBrowsing -> ShopRepository: findPredicate(query)
+end
+
+ShopListController -> ShopListController: Neues ListViewModel erzeugen
+ShopListController --> User: View "shopList" mit Ergebnissen
+
+@enduml
