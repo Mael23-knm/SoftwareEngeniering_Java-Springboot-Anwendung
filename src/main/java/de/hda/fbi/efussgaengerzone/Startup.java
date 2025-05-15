@@ -155,9 +155,11 @@ public class Startup {
         final var fussballShop = new Shop(
                 UUID.randomUUID(),
                 "Fussball Shop",
-                "Hey willkommen beim FußballShop. Wir sind für die Verkauf von Fußball Equipements zustandig. Wir sind die beste was die " +
-                        "Fußballsachen betrifft, mit unsere Team gebildet " +
-                        "mit mehr als 10 ex Profi bieten wir auch eine sehr gut Rat über Fußballperspective. lass dir empfohlen ! Mit fußballshop, die Fußball ist mehr als ein Sport",
+                "Herzlich willkommen beim Fußball Shop! Wir sind spezialisiert auf den Verkauf von " +
+                        "hochwertiger Fußballausrüstung. Als Experten in unserem Bereich bieten wir ein umfassendes Sortiment" +
+                        "an Fußballartikeln, unterstützt durch ein Team mit mehr als 10 ehemaligen Profispielern." +
+                        "Zusätzlich zu unseren Produkten erhalte Sie bei uns fachkundige Beratung aus erster Hand." +
+                        "Auf unsere Expertise können Sie vertrauen, denn beim Fußball Shop, ist Fußball mehr als nur ein Sport ",
                 Set.of(VideoMessenger.WHATSAPP),
                 usualWeeklyOpeningHours,
                 Set.of(Tag.of("play"),Tag.of("enjoy")),
