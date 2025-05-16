@@ -171,6 +171,7 @@ public class OwnerController {
         response.addCookie(new Cookie(COOKIE_NAME, newEmail));
 
         return new ModelAndView("redirect:/owner/edit");
+
     }
 
     @PostMapping("/appointments/{appointmentId}/delete")

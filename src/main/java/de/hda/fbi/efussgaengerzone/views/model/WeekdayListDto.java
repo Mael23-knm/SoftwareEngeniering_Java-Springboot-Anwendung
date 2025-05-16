@@ -26,6 +26,9 @@ public class WeekdayListDto<T> extends ArrayList<WeekdayListDto.Weekday<T>> {
     }
 
     public static WeekdayListDto<OpeningHoursDto> fromWeeklyOpeningHours(WeeklyOpeningHours openingHours) {
+       if (openingHours == null) {
+          return empty(); // gibt leere Liste zurück
+       }
         return new WeekdayListDto<>(
                 OpeningHoursDto.fromOpeningHours(openingHours.monday()),
                 OpeningHoursDto.fromOpeningHours(openingHours.tuesday()),
@@ -34,6 +37,7 @@ public class WeekdayListDto<T> extends ArrayList<WeekdayListDto.Weekday<T>> {
                 OpeningHoursDto.fromOpeningHours(openingHours.thursday()),
                 OpeningHoursDto.fromOpeningHours(openingHours.friday())
         );
+
     }
 
     public static WeekdayListDto<List<LocalTime>> fromBookingTimes(Map<DayOfWeek, List<LocalTime>> availableTimes) {
