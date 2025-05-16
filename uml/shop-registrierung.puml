@@ -1,0 +1,24 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+User -> RegisterShopController: http-request register(name, email, password ...)
+RegisterShopController -> OwnerRegistration: register(new Owner(name, email, password), shopname)
+
+OwnerRegistration -> passwordValidator: isPasswordSecure()
+passwordValidator --> OwnerRegistration: return true
+
+
+OwnerRegistration -> ownerRepository: find(owner.email)
+ownerRepository --> OwnerRegistration: return false
+
+OwnerRegistration --> RegisterShopController: return owner
+
+RegisterShopController -> shopOrganization: createShop(shop)
+shopOrganization -> shopRepository: save(shop)
+shopRepository --> shopOrganization
+shopOrganization --> RegisterShopController
+
+RegisterShopController --> User: ModelAndView()
+
+
+@enduml
