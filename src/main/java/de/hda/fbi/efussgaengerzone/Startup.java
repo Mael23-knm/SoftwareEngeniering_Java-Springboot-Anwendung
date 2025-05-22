@@ -184,3 +184,4 @@ public class Startup {
         coffeeShopAppointments.forEach(a -> appointmentRepository.save(coffeeShop.id(), a));
     }
 }
+// Hiert ftüge ich wie angefordert ein Kommentar in die Klasse startup
