@@ -1,0 +1,12 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+User -> ShopListController: http-reqeust listView()
+ShopListController  -> ShopBrowsing: findAll()
+ShopBrowsing -> ShopRepository: findPredicate()
+
+ShopRepository --> ShopBrowsing: return shops
+ShopBrowsing --> ShopListController: return shops
+ShopListController --> User: return ModelAndView
+
+@enduml
