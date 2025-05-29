@@ -2,9 +2,8 @@ package de.hda.fbi.efussgaengerzone.adapter;
 
 import de.hda.fbi.efussgaengerzone.domain.model.appointment.Appointment;
 import de.hda.fbi.efussgaengerzone.domain.model.appointment.AppointmentRepository;
-import org.springframework.stereotype.Repository;
 import de.hda.fbi.efussgaengerzone.domain.model.appointment.AppointmentNotFoundException;
-
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
@@ -26,14 +25,14 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
 
     @Override
     public Appointment delete(UUID shopId, UUID appointmentId) {
-        List<Appointment> shopAppointments = appointmentsByShop.getOrDefault(shopId, List.of());
+        List<Appointment> shopAppointments = appointmentsByShop.getOrDefault(shopId, new ArrayList<>());
 
         Appointment deletedAppointment = null;
-        var iterator = shopAppointments.iterator();
-        while (iterator.hasNext()) {
-            Appointment appointment = iterator.next();
+        Iterator<Appointment> it = shopAppointments.iterator();
+        while (it.hasNext()) {
+            Appointment appointment = it.next();
             if (appointmentId.equals(appointment.id())) {
-                iterator.remove();
+                it.remove();
                 deletedAppointment = appointment;
             }
         }
@@ -44,8 +43,8 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
             }
             return deletedAppointment;
         } else {
-            throw new AppointmentNotFoundException(
-                    String.format("Appointment %s not found for shop %s", appointmentId, shopId));
+            throw new AppointmentNotFoundException(String.format(
+                    "Appointment %s not found for shop %s", appointmentId, shopId));
         }
     }
 }
