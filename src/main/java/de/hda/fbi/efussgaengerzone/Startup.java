@@ -182,6 +182,8 @@ public class Startup {
                 new Appointment(UUID.randomUUID(), CUSTOMER_7, VideoMessenger.FACETIME,"0156789",LocalDateTime.now().minus(2,ChronoUnit.DAYS), Duration.ofMinutes(37))
         );
         coffeeShopAppointments.forEach(a -> appointmentRepository.save(coffeeShop.id(), a));
+
     }
+
 }
 // Hiert ftüge ich wie angefordert ein Kommentar in die Klasse startup
