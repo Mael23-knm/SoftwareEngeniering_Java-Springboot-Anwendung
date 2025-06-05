@@ -14,7 +14,7 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
 
     @Override
     public Collection<Appointment> findForShopId(UUID shopId) {
-        return Set.of();
+        return appointmentsByShop.getOrDefault(shopId, List.of());
     }
 
     @Override

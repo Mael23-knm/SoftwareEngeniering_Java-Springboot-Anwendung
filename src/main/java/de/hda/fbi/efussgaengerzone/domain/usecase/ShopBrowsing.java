@@ -43,7 +43,7 @@ public class ShopBrowsing {
     /**
      * Gibt alle verfügbaren Shops zurück.
      *
-     * @return Eine Menge aller Shops.
+     * @return Ein Set mit allen gespeicherten Shops
      */
     public Set<Shop> findAll() {
         LOG.info("Looking up all shops");
@@ -51,11 +51,12 @@ public class ShopBrowsing {
     }
 
     /**
-     * Sucht Shops basierend auf eingegebenen Suchwörtern und/oder Tags.
+     * Sucht Shops anhand von Suchwörtern im Namen oder anhand von Tags.
+     * Gibt alle Shops zurück, die entweder ein passendes Wort oder einen passenden Tag enthalten.
      *
-     * @param words Eine Menge von Suchbegriffen, die im Shopnamen oder den Tags vorkommen sollen.
-     * @param tags Eine Menge von Tag-Objekten, nach denen gefiltert wird.
-     * @return Eine Menge von Shops, die den Suchkriterien entsprechen.
+     * @param words Eine Menge an Suchbegriffen (z. B. "coffee", "wine")
+     * @param tags Eine Menge an Tags zur weiteren Eingrenzung (z. B. "cheap", "deluxe")
+     * @return Ein Set mit Shops, die zu den Suchkriterien passen
      */
     public Set<Shop> findShopsByQuery(Set<String> words, Set<Tag> tags) {
         LOG.info("Searching shops with words={} and tags={}", words, tags);
@@ -88,10 +89,10 @@ public class ShopBrowsing {
     }
 
     /**
-     * Sucht einen Shop anhand seiner UUID.
+     * Sucht einen Shop anhand seiner eindeutigen ID (UUID).
      *
-     * @param uuid Die eindeutige ID des Shops.
-     * @return Ein Optional, das den Shop enthält, wenn er gefunden wurde.
+     * @param uuid Die ID des gesuchten Shops
+     * @return Optional mit Shop – leer, wenn kein Shop gefunden wurde
      */
     public Optional<Shop> findShopById(UUID uuid) {
         LOG.info("Looking up shop for id {}", uuid);
