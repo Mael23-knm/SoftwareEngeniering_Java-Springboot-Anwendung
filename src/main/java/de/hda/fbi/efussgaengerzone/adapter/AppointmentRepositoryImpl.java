@@ -27,12 +27,20 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
     @Override
     public Appointment delete(UUID shopId, UUID appointmentId) {
         List<Appointment> shopAppointments = appointmentsByShop.getOrDefault(shopId, new ArrayList<>());
+
         Appointment appointment = shopAppointments.stream()
                 .filter(a -> appointmentId.equals(a.id()))
                 .findFirst()
                 .orElseThrow(() -> new AppointmentNotFoundException(
                         String.format("Appointment %s not found for shop %s", appointmentId, shopId)));
+
         shopAppointments.remove(appointment);
+
+        if (shopAppointments.isEmpty()) {
+            appointmentsByShop.remove(shopId);
+        }
+
         return appointment;
     }
+
 }
