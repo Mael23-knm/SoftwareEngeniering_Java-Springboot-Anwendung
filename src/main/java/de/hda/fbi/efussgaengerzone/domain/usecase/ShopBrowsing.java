@@ -24,11 +24,11 @@ public class ShopBrowsing {
     }
 
     /**
-     * Sucht den Shop, der zur angegebenen E-Mail-Adresse des Besitzers gehört.
+     * Sucht einen Shop basierend auf der E-Mail-Adresse des Besitzers.
      *
-     * @param ownerEmail Die E-Mail-Adresse des Shop-Besitzers
-     * @return Der gefundene Shop
-     * @throws ShopNotFoundException wenn kein Shop mit dieser E-Mail gefunden wurde
+     * @param ownerEmail Die E-Mail-Adresse des Shopbesitzers.
+     * @return Der gefundene Shop.
+     * @throws ShopNotFoundException wenn kein Shop mit diesem Besitzer gefunden wurde.
      */
     public Shop getShopByOwner(String ownerEmail) {
         LOG.info("Looking up shop for owner {}", ownerEmail);
@@ -71,7 +71,7 @@ public class ShopBrowsing {
                 .collect(Collectors.toSet());
 
         return shopRepository.findPredicate(shop -> {
-            String shopName = (shop.name() != null) ? shop.name() : "";
+            String shopName = shop.name() != null ? shop.name() : "";
 
             Set<String> tagValues = shop.tags().stream()
                     .map(Tag::value)
