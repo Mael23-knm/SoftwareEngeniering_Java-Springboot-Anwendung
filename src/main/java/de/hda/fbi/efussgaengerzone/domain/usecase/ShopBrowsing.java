@@ -23,6 +23,13 @@ public class ShopBrowsing {
         this.shopRepository = shopRepository;
     }
 
+    /**
+     * Sucht einen Shop basierend auf der E-Mail-Adresse des Besitzers.
+     *
+     * @param ownerEmail Die E-Mail-Adresse des Shopbesitzers.
+     * @return Der gefundene Shop.
+     * @throws ShopNotFoundException wenn kein Shop mit diesem Besitzer gefunden wurde.
+     */
     public Shop getShopByOwner(String ownerEmail) {
         LOG.info("Looking up shop for owner {}", ownerEmail);
         Set<Shop> shops = shopRepository.findPredicate(shop -> shop.ownerEmail().equals(ownerEmail));
@@ -33,38 +40,37 @@ public class ShopBrowsing {
         return shops.stream().findFirst().orElseThrow();
     }
 
-   /* public Set<Shop> findAll() {
-        return Set.of();
-    }*/
-   public Set<Shop> findAll() {
-       LOG.info("Looking up all shops");
-       return shopRepository.findPredicate(shop -> true);
-   }
+    /**
+     * Gibt alle verfügbaren Shops zurück.
+     *
+     * @return Eine Menge aller Shops.
+     */
+    public Set<Shop> findAll() {
+        LOG.info("Looking up all shops");
+        return shopRepository.findPredicate(shop -> true);
+    }
 
-    /*public Set<Shop> findShopsByQuery(Set<String> words, Set<Tag> tags) {
-        return Set.of();
-    }*/
+    /**
+     * Sucht Shops basierend auf eingegebenen Suchwörtern und/oder Tags.
+     *
+     * @param words Eine Menge von Suchbegriffen, die im Shopnamen oder den Tags vorkommen sollen.
+     * @param tags Eine Menge von Tag-Objekten, nach denen gefiltert wird.
+     * @return Eine Menge von Shops, die den Suchkriterien entsprechen.
+     */
     public Set<Shop> findShopsByQuery(Set<String> words, Set<Tag> tags) {
-
         LOG.info("Searching shops with words={} and tags={}", words, tags);
 
         if ((words == null || words.isEmpty()) && (tags == null || tags.isEmpty())) {
             return findAll(); // Keine Filter -> alle Shops zurückgeben
         }
 
-        // Wandle Suchwörter in lowercase um (da tags lowercase sind und wir Case-insensitive suchen wollen)
         Set<String> searchWords = words.stream()
                 .filter(w -> w != null && !w.isBlank())
                 .map(w -> w.toLowerCase(Locale.ROOT))
                 .collect(Collectors.toSet());
 
         return shopRepository.findPredicate(shop -> {
-            String shopName;
-            if (shop.name() != null) {
-                shopName = shop.name();
-            } else {
-                shopName = "";
-            }
+            String shopName = shop.name() != null ? shop.name() : "";
 
             Set<String> tagValues = shop.tags().stream()
                     .map(Tag::value)
@@ -81,11 +87,14 @@ public class ShopBrowsing {
         });
     }
 
+    /**
+     * Sucht einen Shop anhand seiner UUID.
+     *
+     * @param uuid Die eindeutige ID des Shops.
+     * @return Ein Optional, das den Shop enthält, wenn er gefunden wurde.
+     */
     public Optional<Shop> findShopById(UUID uuid) {
         LOG.info("Looking up shop for id {}", uuid);
         return shopRepository.findById(uuid);
     }
-
-
-
 }
