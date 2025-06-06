@@ -7,11 +7,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.toSet;
+
 
 @Service
 public class ShopBrowsing {
@@ -23,13 +24,6 @@ public class ShopBrowsing {
         this.shopRepository = shopRepository;
     }
 
-    /**
-     * Sucht einen Shop basierend auf der E-Mail-Adresse des Besitzers.
-     *
-     * @param ownerEmail Die E-Mail-Adresse des Shopbesitzers.
-     * @return Der gefundene Shop.
-     * @throws ShopNotFoundException wenn kein Shop mit diesem Besitzer gefunden wurde.
-     */
     public Shop getShopByOwner(String ownerEmail) {
         LOG.info("Looking up shop for owner {}", ownerEmail);
         Set<Shop> shops = shopRepository.findPredicate(shop -> shop.ownerEmail().equals(ownerEmail));
@@ -40,62 +34,39 @@ public class ShopBrowsing {
         return shops.stream().findFirst().orElseThrow();
     }
 
-    /**
-     * Gibt alle verfügbaren Shops zurück.
-     *
-     * @return Ein Set mit allen gespeicherten Shops
-     */
     public Set<Shop> findAll() {
-        LOG.info("Looking up all shops");
-        return shopRepository.findPredicate(shop -> true);
+        return shopRepository.findAll();
     }
 
-    /**
-     * Sucht Shops anhand von Suchwörtern im Namen oder anhand von Tags.
-     * Gibt alle Shops zurück, die entweder ein passendes Wort oder einen passenden Tag enthalten.
-     *
-     * @param words Eine Menge an Suchbegriffen (z. B. "coffee", "wine")
-     * @param tags Eine Menge an Tags zur weiteren Eingrenzung (z. B. "cheap", "deluxe")
-     * @return Ein Set mit Shops, die zu den Suchkriterien passen
-     */
     public Set<Shop> findShopsByQuery(Set<String> words, Set<Tag> tags) {
-        LOG.info("Searching shops with words={} and tags={}", words, tags);
+        LOG.info("finding all shops with words {} and tags {}", words, tags);
 
-        if ((words == null || words.isEmpty()) && (tags == null || tags.isEmpty())) {
-            return findAll(); // Keine Filter -> alle Shops zurückgeben
+        if (words.isEmpty() && tags.isEmpty()) {
+            LOG.error("no words or tags provided for shop search");
+            throw new IllegalArgumentException("no words or tags provided for shop search");
         }
 
-        Set<String> searchWords = words.stream()
-                .filter(w -> w != null && !w.isBlank())
-                .map(w -> w.toLowerCase(Locale.ROOT))
-                .collect(Collectors.toSet());
+        var wordsLower = words.stream()
+                .map(String::toLowerCase)
+                .collect(toSet());
 
-        return shopRepository.findPredicate(shop -> {
-            String shopName = shop.name() != null ? shop.name() : "";
-
-            Set<String> tagValues = shop.tags().stream()
-                    .map(Tag::value)
-                    .collect(Collectors.toSet());
-
-            boolean matchesWords = searchWords.stream().anyMatch(word ->
-                    shopName.toLowerCase(Locale.ROOT).contains(word) || tagValues.contains(word)
-            );
-
-            boolean matchesTags = tags != null && !tags.isEmpty()
-                    && shop.tags().stream().anyMatch(tags::contains);
-
-            return matchesWords || matchesTags;
-        });
+        return shopRepository.findPredicate(shop -> shopNameContainsWord(shop, wordsLower) || shopHasTags(shop, tags));
     }
 
-    /**
-     * Sucht einen Shop anhand seiner eindeutigen ID (UUID).
-     *
-     * @param uuid Die ID des gesuchten Shops
-     * @return Optional mit Shop – leer, wenn kein Shop gefunden wurde
-     */
+    private boolean shopNameContainsWord(Shop shop, Set<String> words) {
+        return words.stream()
+                .anyMatch(word -> shop.name().toLowerCase().contains(word));
+    }
+
+    private boolean shopHasTags(Shop shop, Set<Tag> tags) {
+        return tags.stream()
+                .anyMatch(tag -> shop.tags().contains(tag));
+    }
+
     public Optional<Shop> findShopById(UUID uuid) {
         LOG.info("Looking up shop for id {}", uuid);
         return shopRepository.findById(uuid);
     }
+
 }
+

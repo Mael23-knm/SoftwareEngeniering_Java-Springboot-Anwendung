@@ -1,24 +1,19 @@
 @startuml
-'https://plantuml.com/sequence-diagram
+actor Owner
+participant "RegisterShopController" as Controller
+participant "ShopService" as Service
+participant "ShopRepository" as Repository
+participant "OwnerService" as OwnerService
+database "Datenbank" as DB
 
-User -> RegisterShopController: http-request register(name, email, password ...)
-RegisterShopController -> OwnerRegistration: register(new Owner(name, email, password), shopname)
-
-OwnerRegistration -> passwordValidator: isPasswordSecure()
-passwordValidator --> OwnerRegistration: return true
-
-
-OwnerRegistration -> ownerRepository: find(owner.email)
-ownerRepository --> OwnerRegistration: return false
-
-OwnerRegistration --> RegisterShopController: return owner
-
-RegisterShopController -> shopOrganization: createShop(shop)
-shopOrganization -> shopRepository: save(shop)
-shopRepository --> shopOrganization
-shopOrganization --> RegisterShopController
-
-RegisterShopController --> User: ModelAndView()
-
-
+Owner -> Controller : sendet Registrierungsformular
+Controller -> Service : validateAndRegisterShop(shopDto)
+Service -> OwnerService : getOwnerById()
+OwnerService -> DB : SELECT * FROM owner WHERE id=...
+Service -> Repository : save(shop)
+Repository -> DB : INSERT INTO shop ...
+Service -> OwnerService : linkShopToOwner(shop, owner)
+OwnerService -> DB : UPDATE owner SET shop_id = ...
+Service -> Controller : Registrierung erfolgreich
+Controller -> Owner : Weiterleitung auf Erfolgsseite
 @enduml
