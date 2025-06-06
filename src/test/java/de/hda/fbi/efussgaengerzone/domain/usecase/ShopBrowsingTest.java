@@ -49,6 +49,18 @@ class ShopBrowsingTest {
             "test@owner.de"
     );
 
+    @Test
+    void findAll() {
+    }
+
+    @Test
+    void findShopsByQuery() {
+    }
+
+    @Test
+    void findShopById() {
+    }
+
 
     // im Ausgangsprojekt belassen
     @Nested
