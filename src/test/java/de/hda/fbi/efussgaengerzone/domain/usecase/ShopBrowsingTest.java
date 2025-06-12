@@ -14,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalTime;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -25,7 +26,7 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
-class ShopBrowsingTest {
+/*class ShopBrowsingTest {
 
     @Mock
     private ShopRepository repository;
@@ -120,4 +121,92 @@ class ShopBrowsingTest {
         }
     }
 
+}*/
+class ShopBrowsingTest {
+
+    @Mock
+    private ShopRepository repository;
+
+    @InjectMocks
+    private ShopBrowsing shopBrowsing;
+
+    final OpeningHours nineToFive = new OpeningHours(LocalTime.of(7, 0), LocalTime.of(16, 0));
+    final WeeklyOpeningHours usualWeeklyOpeningHours = new WeeklyOpeningHours(nineToFive, nineToFive, nineToFive, nineToFive, nineToFive, null);
+
+    final private Shop wineAndCoffee = new Shop(
+            UUID.randomUUID(),
+            "Wine and Coffee Shop",
+            "Unser Name ist Programm. [...]",
+            Set.of(VideoMessenger.ZOOM),
+            usualWeeklyOpeningHours,
+            Set.of(Tag.of("deluxe"), Tag.of("yolo")),
+            true,
+            10,
+            "test@owner.de"
+    );
+
+    @Nested
+    class GetShopByOwner {
+        @Test
+        void whenShopExistsForOwnerEmailThenReturnIt() {
+            given(repository.findPredicate(any())).willReturn(Set.of(wineAndCoffee));
+            var shop = shopBrowsing.getShopByOwner(wineAndCoffee.ownerEmail());
+            assertThat(shop).isEqualTo(wineAndCoffee);
+        }
+
+        @Test
+        void whenShopDoesNotExistThrowError() {
+            given(repository.findPredicate(any())).willReturn(emptySet());
+            assertThatThrownBy(() -> shopBrowsing.getShopByOwner("unknown-email"))
+                    .isInstanceOf(ShopNotFoundException.class);
+        }
+    }
+
+    @Nested
+    class FindAll {
+        @Test
+        void returnsAllShops() {
+            given(repository.findAll()).willReturn(Set.of(wineAndCoffee));
+            var result = shopBrowsing.findAll();
+            assertThat(result).containsExactly(wineAndCoffee);
+        }
+    }
+
+    @Nested
+    class FindShopById {
+        @Test
+        void whenShopExistsThenReturnOptionalWithShop() {
+            given(repository.findById(wineAndCoffee.id())).willReturn(Optional.of(wineAndCoffee));
+            var result = shopBrowsing.findShopById(wineAndCoffee.id());
+            assertThat(result).contains(wineAndCoffee);
+        }
+
+        @Test
+        void whenShopNotFoundThenReturnEmptyOptional() {
+            UUID unknownId = UUID.randomUUID();
+            given(repository.findById(unknownId)).willReturn(Optional.empty());
+            var result = shopBrowsing.findShopById(unknownId);
+            assertThat(result).isEmpty();
+        }
+    }
+
+    @Nested
+    class FindShopsByQuery {
+        @Test
+        void returnsShopsMatchingWordsOrTags() {
+            Set<String> words = Set.of("wine");
+            Set<Tag> tags = Set.of(Tag.of("yolo"));
+            given(repository.findPredicate(any())).willReturn(Set.of(wineAndCoffee));
+
+            var result = shopBrowsing.findShopsByQuery(words, tags);
+            assertThat(result).contains(wineAndCoffee);
+        }
+
+        @Test
+        void throwsExceptionWhenWordsAndTagsEmpty() {
+            assertThatThrownBy(() -> shopBrowsing.findShopsByQuery(emptySet(), emptySet()))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("no words or tags");
+        }
+    }
 }
