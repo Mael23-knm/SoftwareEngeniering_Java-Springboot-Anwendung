@@ -1,0 +1,7 @@
+logging:
+  level:
+    root: INFO #DEBUG is too much
+  file:
+    name: logs/eFussgaengerzone.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
