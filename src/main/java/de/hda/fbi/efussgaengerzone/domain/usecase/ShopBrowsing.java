@@ -22,13 +22,14 @@ public class ShopBrowsing {
 
     public ShopBrowsing(ShopRepository shopRepository) {
         this.shopRepository = shopRepository;
+        LOG.debug("ShopBrowsing created with ShopRepository {}", shopRepository);
     }
 
     public Shop getShopByOwner(String ownerEmail) {
         LOG.info("Looking up shop for owner {}", ownerEmail);
         Set<Shop> shops = shopRepository.findPredicate(shop -> shop.ownerEmail().equals(ownerEmail));
         if (shops.isEmpty()) {
-            LOG.info("Shop not found for owner {}", ownerEmail);
+            LOG.warn("Shop not found for owner {}", ownerEmail);
             throw new ShopNotFoundException(ownerEmail);
         }
         return shops.stream().findFirst().orElseThrow();
@@ -39,10 +40,10 @@ public class ShopBrowsing {
     }
 
     public Set<Shop> findShopsByQuery(Set<String> words, Set<Tag> tags) {
-        LOG.info("finding all shops with words {} and tags {}", words, tags);
+        LOG.info("Finding all shops with words {} and tags {}", words, tags);
 
         if (words.isEmpty() && tags.isEmpty()) {
-            LOG.error("no words or tags provided for shop search");
+            LOG.warn("no words or tags provided for shop search");
             throw new IllegalArgumentException("no words or tags provided for shop search");
         }
 

@@ -3,7 +3,10 @@ package de.hda.fbi.efussgaengerzone.domain.usecase;
 import de.hda.fbi.efussgaengerzone.domain.model.appointment.Appointment;
 import de.hda.fbi.efussgaengerzone.domain.model.appointment.AppointmentRepository;
 import de.hda.fbi.efussgaengerzone.domain.model.reporting.ShopReport;
+import de.hda.fbi.efussgaengerzone.domain.model.shop.ShopRepository;
 import de.hda.fbi.efussgaengerzone.domain.model.shop.VideoMessenger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -20,6 +23,7 @@ import java.util.stream.Collectors;
 
 @Service
 public class Reporting {
+    private static final Logger LOG = LoggerFactory.getLogger(Reporting.class);
 
     private final AppointmentRepository appointmentRepository;
 
@@ -39,7 +43,10 @@ public class Reporting {
 
 
     public ShopReport getShopReport(UUID id) {
+        LOG.info("Generating shop report for shop with ID: {}", id);
+
         Collection<Appointment> appointments = appointmentRepository.findForShopId(id);
+        LOG.debug("Fetched {} appointments for shop {}", appointments.size(), id);
 
         List<Appointment> l = appointments.stream().collect(Collectors.toList());
         long aLW = 0;
@@ -87,7 +94,11 @@ public class Reporting {
             }
 
         }
-        return new ShopReport(aLW, aCW, aNW, mpVm == null ? Optional.empty() : Optional.of(mpVm.getKey()), tC);
+
+        ShopReport report = new ShopReport(aLW, aCW, aNW, mpVm == null ? Optional.empty() : Optional.of(mpVm.getKey()), tC);
+
+        LOG.debug("Generated report: {}", report);
+        return report;
     }
 
 }

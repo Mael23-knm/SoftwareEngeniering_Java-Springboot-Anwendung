@@ -17,10 +17,11 @@ public class ShopOrganization {
 
     public ShopOrganization(ShopRepository shopRepository) {
         this.shopRepository = shopRepository;
+        LOG.debug("ShopOrganization created with ShopRepository {}", shopRepository);
     }
 
     public void createShop(Shop shop) {
-        LOG.debug("Create shop {}", shop);
+        LOG.info("Create shop {}", shop);
         shopRepository.save(shop);
     }
 
@@ -31,9 +32,11 @@ public class ShopOrganization {
         Optional<Shop> existingShop = shopRepository.findById(shop.id());
 
         if (existingShop.isEmpty()) {
+            LOG.warn("Shop with id {} does not exist", shop.id());
             throw new ShopNotFoundException(shop.id());
         }
 
+        LOG.info("Changed shop {}", shop);
         // save creates the shop or updates an existing one
         shopRepository.save(shop);
     }

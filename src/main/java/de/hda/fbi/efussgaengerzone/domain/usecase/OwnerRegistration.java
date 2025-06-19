@@ -25,19 +25,24 @@ public class OwnerRegistration {
         this.shopOrganization = shopOrganization;
         this.shopBrowsing = shopBrowsing;
         this.passwordValidator = passwordValidator;
+        LOG.debug("OwnerRegistration created with dependencies: ownerRepository={}, shopOrganization={}, shopBrowsing={}, passwordValidator={}",
+                ownerRepository, shopOrganization, shopBrowsing, passwordValidator);
     }
 
     public Owner findByEmail(String email) {
-        LOG.info("Looking up owner {}", email);
+        LOG.info("Looking up owner by email");
+        LOG.debug("Looking up owner {}", email);
         return ownerRepository.find(email);
     }
 
     public Owner register(Owner owner, String shopName) throws InsecurePasswordException ,OwnerAlreadyExistsException{
-        LOG.info("attempting to register owner {}",owner.email());
+        LOG.info("Attempting to register owner");
+        LOG.debug("Attempting to register owner {}",owner.email());
 
         // Passwort prüfen
         if(!passwordValidator.isPasswordSecure(owner.password())){
-            LOG.warn("insecure password für owner {}",owner.email());
+            LOG.warn("Insecure password for owner");
+            LOG.debug("insecure password for owner {}",owner.email());
             throw new InsecurePasswordException("password entspricht leider nicht die Sicherheit Anforderungen");
         }
 
@@ -45,14 +50,16 @@ public class OwnerRegistration {
         // Prüfen ob der Owner schon existiert
         Owner existing = ownerRepository.find(owner.email());
         if(existing !=null){
-            LOG.warn("owner existiert bereit für email {}",owner.email());
+            LOG.warn("Owner already exists");
+            LOG.warn("Owner already exists for {}",owner.email());
             throw new OwnerAlreadyExistsException("Owner mit diese email existiert bereit");
         }
 
         // Speichern
 
         ownerRepository.save(owner);
-        LOG.info("Erfolgreich Registrierung der Owner {}",owner.email());
+        LOG.info("Successful registration of the owner");
+        LOG.debug("Successful registration of the owner {}",owner.email());
         Shop shop = new Shop(
                 UUID.randomUUID(),
                 shopName,
@@ -65,7 +72,8 @@ public class OwnerRegistration {
                 owner.email()
         );
         shopOrganization.createShop(shop);
-        LOG.info("Shop '{}' wurde für {} erstellt", shopName, owner.email());
+        LOG.info("Shop '{}' wurde erstellt", shopName);
+        LOG.debug("Shop '{}' wurde für {} erstellt", shopName, owner.email());
         return owner;
     }
 
@@ -75,9 +83,11 @@ public class OwnerRegistration {
                 owner -> owner.email().equals(username) && owner.password().equals(password));
 
         if (owners.isEmpty()) {
-            LOG.info("Login failed for user {}", username);
+            LOG.info("Login failed");
+            LOG.debug("Login failed for user {}", username);
         } else {
-            LOG.info("Login successful for user {}", username);
+            LOG.info("Login successful");
+            LOG.debug("Login successful for user {}", username);
         }
 
         return !owners.isEmpty();
