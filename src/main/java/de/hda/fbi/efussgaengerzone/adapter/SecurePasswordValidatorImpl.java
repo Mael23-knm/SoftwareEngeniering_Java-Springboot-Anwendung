@@ -2,7 +2,11 @@ package de.hda.fbi.efussgaengerzone.adapter;
 
 import de.hda.fbi.efussgaengerzone.domain.usecase.abstractions.SecurePasswordValidator;
 import org.passay.*;
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
 
+@Component
+@Primary
 public class SecurePasswordValidatorImpl implements SecurePasswordValidator {
     private static final PasswordValidator PASSWORD_VALIDATOR = new PasswordValidator(
         new LengthRule(8,16),
