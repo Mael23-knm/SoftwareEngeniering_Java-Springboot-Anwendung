@@ -22,3 +22,7 @@
 2025-06-19T16:14:52.351+02:00  INFO 37532 --- [http-nio-8081-exec-6] d.h.f.e.domain.usecase.ShopBrowsing      : Anzahl gefundener Shops: 5
 2025-06-19T16:16:01.728+02:00  INFO 37532 --- [http-nio-8081-exec-8] d.h.f.e.d.usecase.OwnerRegistration      : Registrierungsversuch für Owner: mael@caffe.de
 2025-06-19T16:16:01.739+02:00  WARN 37532 --- [http-nio-8081-exec-8] d.h.f.e.d.usecase.OwnerRegistration      : Unsicheres Passwort bei Registrierung für Owner: mael@caffe.de
+2025-06-19 22:13:13 [main] INFO  d.h.f.e.EfussgaengerzoneApplicationTests - Starting EfussgaengerzoneApplicationTests using Java 21 with PID 12796 (started by adria in C:\Users\adria\Desktop\Code\ss25_se_fr_grp03)
+2025-06-19 22:13:13 [main] INFO  d.h.f.e.EfussgaengerzoneApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2025-06-19 22:13:17 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2025-06-19 22:13:17 [main] INFO  d.h.f.e.EfussgaengerzoneApplicationTests - Started EfussgaengerzoneApplicationTests in 5.311 seconds (process running for 11.012)
