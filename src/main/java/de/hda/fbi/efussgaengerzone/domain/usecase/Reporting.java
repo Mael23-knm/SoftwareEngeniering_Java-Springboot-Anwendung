@@ -16,7 +16,6 @@ import java.util.stream.Collectors;
 
 @Service
 public class Reporting {
-    private static final Logger LOG = LoggerFactory.getLogger(Reporting.class);
 
     private static final Logger LOG = LoggerFactory.getLogger(Reporting.class);
     private final AppointmentRepository appointmentRepository;
