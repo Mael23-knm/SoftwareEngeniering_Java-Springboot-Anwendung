@@ -8,7 +8,7 @@ stages:
 
 build:
   stage: build
-  image: $BUILD_IMAGE
+  image: amazoncorretto:19-alpine-jdk
   script:
     - ./mvnw install --fail-at-end
   artifacts:
