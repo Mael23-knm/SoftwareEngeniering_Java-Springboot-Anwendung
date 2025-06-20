@@ -15,44 +15,55 @@ import java.util.UUID;
 public class OwnerRegistration {
 
     private static final Logger LOG = LoggerFactory.getLogger(OwnerRegistration.class);
+
     private final OwnerRepository ownerRepository;
     private final ShopOrganization shopOrganization;
     private final ShopBrowsing shopBrowsing;
     private final SecurePasswordValidator passwordValidator;
 
-    public OwnerRegistration(OwnerRepository ownerRepository, ShopOrganization shopOrganization, ShopBrowsing shopBrowsing, SecurePasswordValidator passwordValidator) {
+    public OwnerRegistration(
+            OwnerRepository ownerRepository,
+            ShopOrganization shopOrganization,
+            ShopBrowsing shopBrowsing,
+            SecurePasswordValidator passwordValidator
+    ) {
         this.ownerRepository = ownerRepository;
         this.shopOrganization = shopOrganization;
         this.shopBrowsing = shopBrowsing;
         this.passwordValidator = passwordValidator;
+        LOG.info("OwnerRegistration Service initialisiert");
     }
 
     public Owner findByEmail(String email) {
-        LOG.info("Looking up owner {}", email);
-        return ownerRepository.find(email);
+        LOG.debug("findByEmail() aufgerufen mit: {}", email);
+        Owner owner = ownerRepository.find(email);
+        if (owner != null) {
+            LOG.info("Owner gefunden: {}", email);
+        } else {
+            LOG.warn("Kein Owner gefunden für: {}", email);
+        }
+        return owner;
     }
 
-    public Owner register(Owner owner, String shopName) throws InsecurePasswordException ,OwnerAlreadyExistsException{
-        LOG.info("attempting to register owner {}",owner.email());
+    public Owner register(Owner owner, String shopName)
+            throws InsecurePasswordException, OwnerAlreadyExistsException {
 
-        // Passwort prüfen
-        if(!passwordValidator.isPasswordSecure(owner.password())){
-            LOG.warn("insecure password für owner {}",owner.email());
-            throw new InsecurePasswordException("password entspricht leider nicht die Sicherheit Anforderungen");
+        LOG.info("Registrierungsversuch für Owner: {}", owner.email());
+
+        if (!passwordValidator.isPasswordSecure(owner.password())) {
+            LOG.warn("Unsicheres Passwort bei Registrierung für Owner: {}", owner.email());
+            throw new InsecurePasswordException("Das Passwort erfüllt nicht die Sicherheitsanforderungen.");
         }
 
-
-        // Prüfen ob der Owner schon existiert
         Owner existing = ownerRepository.find(owner.email());
-        if(existing !=null){
-            LOG.warn("owner existiert bereit für email {}",owner.email());
-            throw new OwnerAlreadyExistsException("Owner mit diese email existiert bereit");
+        if (existing != null) {
+            LOG.warn("Owner mit E-Mail {} existiert bereits", owner.email());
+            throw new OwnerAlreadyExistsException("Owner mit dieser E-Mail existiert bereits.");
         }
-
-        // Speichern
 
         ownerRepository.save(owner);
-        LOG.info("Erfolgreich Registrierung der Owner {}",owner.email());
+        LOG.info("Owner erfolgreich registriert: {}", owner.email());
+
         Shop shop = new Shop(
                 UUID.randomUUID(),
                 shopName,
@@ -64,25 +75,30 @@ public class OwnerRegistration {
                 15,
                 owner.email()
         );
+
         shopOrganization.createShop(shop);
-        LOG.info("Shop '{}' wurde für {} erstellt", shopName, owner.email());
+        LOG.info("Shop '{}' wurde für Owner {} erstellt", shopName, owner.email());
+
         return owner;
     }
 
     public boolean login(String username, String password) {
-        LOG.debug("Login user {}", username);
+        LOG.debug("Loginversuch für Benutzer: {}", username);
         Set<Owner> owners = ownerRepository.findPredicate(
                 owner -> owner.email().equals(username) && owner.password().equals(password));
 
         if (owners.isEmpty()) {
-            LOG.info("Login failed for user {}", username);
+            LOG.info("Login fehlgeschlagen für Benutzer: {}", username);
         } else {
-            LOG.info("Login successful for user {}", username);
+            LOG.info("Login erfolgreich für Benutzer: {}", username);
         }
 
         return !owners.isEmpty();
     }
 
     public void updateOwner(String oldEmail, String newEmail, String newName) {
+        LOG.debug("updateOwner() aufgerufen mit oldEmail={}, newEmail={}, newName={}",
+                oldEmail, newEmail, newName);
+
     }
 }

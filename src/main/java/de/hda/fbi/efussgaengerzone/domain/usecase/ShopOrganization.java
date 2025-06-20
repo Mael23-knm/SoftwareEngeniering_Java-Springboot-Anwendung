@@ -17,25 +17,29 @@ public class ShopOrganization {
 
     public ShopOrganization(ShopRepository shopRepository) {
         this.shopRepository = shopRepository;
+        LOG.info("ShopOrganization Service initialisiert");
     }
 
     public void createShop(Shop shop) {
-        LOG.debug("Create shop {}", shop);
+        LOG.debug("createShop() aufgerufen mit: {}", shop);
         shopRepository.save(shop);
+        LOG.info("Shop erstellt: {}", shop);
     }
 
     public void updateShopEmail(UUID shopId, String newMail) {
     }
 
     public void changeShop(Shop shop) {
+        LOG.debug("changeShop() aufgerufen für Shop-ID={}", shop.id());
         Optional<Shop> existingShop = shopRepository.findById(shop.id());
 
         if (existingShop.isEmpty()) {
+            LOG.error("Shop-ID={} nicht gefunden – Abbruch", shop.id());
             throw new ShopNotFoundException(shop.id());
         }
 
-        // save creates the shop or updates an existing one
         shopRepository.save(shop);
+        LOG.info("Shop geändert: {}", shop);
     }
 
 }
