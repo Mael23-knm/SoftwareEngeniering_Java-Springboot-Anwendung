@@ -1,6 +1,6 @@
 variables:
-BUILD_IMAGE: "amazoncorretto:19-alpine-jdk"
-MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn"
+  BUILD_IMAGE: "amazoncorretto:19-alpine-jdk"
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn"
 
 stages:
   - build
@@ -24,24 +24,20 @@ pages:
   stage: deploy
   variables:
     GIT_STRATEGY: fetch
-  image: $BUILD_IMAGE
+  image: amazoncorretto:19-alpine-jdk
   dependencies: []
   script:
     - apk add gettext
     - mkdir public
     - envsubst '$CI_PROJECT_NAME,$CI_COMMIT_TAG' < doc/index.html > public/index.html
-
     - ./mvnw package
     - mkdir public/release
     - cp target/efussgaengerzone-*.jar public/release/app.jar
-
     - ./mvnw javadoc:javadoc
     - mkdir public/apidocs
     - cp -rv target/site/apidocs/* public/apidocs
-
     - mkdir public/jacoco
     - cp -rv target/site/jacoco/* public/jacoco
-
   rules:
     - if: $CI_COMMIT_TAG
       when: manual
