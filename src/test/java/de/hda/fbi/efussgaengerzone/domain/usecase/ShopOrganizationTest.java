@@ -1,10 +1,10 @@
 package de.hda.fbi.efussgaengerzone.domain.usecase;
 
-import de.hda.fbi.efussgaengerzone.domain.model.shop.Shop;
-import de.hda.fbi.efussgaengerzone.domain.model.shop.ShopRepository;
+import de.hda.fbi.efussgaengerzone.domain.model.shop.*;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalTime;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -20,6 +20,18 @@ class ShopOrganizationTest {
 
     private final ShopRepository shopRepository = mock(ShopRepository.class);
     private final ShopOrganization sut = new ShopOrganization(shopRepository);
+
+    @Nested
+    class createShop {
+        @Test
+        void whenNewShopThenIsCreatedAndStored() {
+            when(shopRepository.save(SAMPLE_SHOP)).thenReturn(SAMPLE_SHOP);
+
+            sut.createShop(SAMPLE_SHOP);
+
+            verify(shopRepository).save(SAMPLE_SHOP);
+        }
+    }
 
     @Nested
     class changeShop {

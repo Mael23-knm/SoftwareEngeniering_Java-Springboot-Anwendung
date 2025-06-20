@@ -23,6 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 /*class ShopBrowsingTest {
@@ -49,6 +50,49 @@ import static org.mockito.BDDMockito.given;
             10,
             "test@owner.de"
     );
+
+    final private Shop fussballClub = new Shop(
+            UUID.randomUUID(),
+            "Fussball Club",
+            "Lorem ipsum",
+            Set.of(VideoMessenger.ZOOM),
+            usualWeeklyOpeningHours,
+            Set.of(Tag.of("deluxe"), Tag.of("fussball")),
+            true,
+            10,
+            "test2@owner.de"
+    );
+
+    final private Shop PSG = new Shop(
+            UUID.randomUUID(),
+            "PSG",
+            "Lorem ipsum",
+            Set.of(VideoMessenger.ZOOM),
+            usualWeeklyOpeningHours,
+            Set.of(Tag.of("deluxe"), Tag.of("paris")),
+            true,
+            10,
+            "test3@owner.de"
+    );
+
+
+    @Test
+    void findAll() {
+        Set<Shop> shops = Set.of(wineAndCoffee,  fussballClub, PSG);
+        given(repository.findAll()).willReturn(shops);
+
+        var result = shopBrowsing.findAll();
+        assertThat(result).isEqualTo(shops);
+        verify(repository).findAll();
+    }
+
+    @Test
+    void findShopsByQuery() {
+    }
+
+    @Test
+    void findShopById() {
+    }
 
 
     // im Ausgangsprojekt belassen

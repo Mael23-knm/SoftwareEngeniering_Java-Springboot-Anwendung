@@ -1,0 +1,28 @@
+2025-06-19T16:07:46.865+02:00  INFO 37532 --- [restartedMain] d.h.f.e.EfussgaengerzoneApplication      : Starting EfussgaengerzoneApplication using Java 21.0.7 with PID 37532 (C:\Users\Mael Kouambeng\Documents\Software_Engenieering\ss25_se_fr_grp03\target\classes started by Mael Kouambeng in C:\Users\Mael Kouambeng\Documents\Software_Engenieering)
+2025-06-19T16:07:46.869+02:00  INFO 37532 --- [restartedMain] d.h.f.e.EfussgaengerzoneApplication      : The following 1 profile is active: "debug"
+2025-06-19T16:07:46.926+02:00  INFO 37532 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-06-19T16:07:46.931+02:00  INFO 37532 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-06-19T16:07:47.996+02:00  INFO 37532 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+2025-06-19T16:07:48.004+02:00  INFO 37532 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-06-19T16:07:48.005+02:00  INFO 37532 --- [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2025-06-19T16:07:48.057+02:00  INFO 37532 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-06-19T16:07:48.058+02:00  INFO 37532 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1126 ms
+2025-06-19T16:07:48.196+02:00  INFO 37532 --- [restartedMain] d.h.f.e.d.usecase.AppointmentScheduling  : AppointmentScheduling Service initialisiert
+2025-06-19T16:07:48.198+02:00  INFO 37532 --- [restartedMain] d.h.f.e.domain.usecase.ShopOrganization  : ShopOrganization Service initialisiert
+2025-06-19T16:07:48.200+02:00  INFO 37532 --- [restartedMain] d.h.f.e.domain.usecase.ShopBrowsing      : ShopBrowsing Service initialisiert
+2025-06-19T16:07:48.202+02:00  INFO 37532 --- [restartedMain] d.h.f.e.d.usecase.OwnerRegistration      : OwnerRegistration Service initialisiert
+2025-06-19T16:07:48.204+02:00  INFO 37532 --- [restartedMain] d.h.f.e.domain.usecase.Reporting         : Reporting-Service initialisiert
+2025-06-19T16:07:48.628+02:00  INFO 37532 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-06-19T16:07:48.633+02:00  INFO 37532 --- [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path '/actuator'
+2025-06-19T16:07:48.692+02:00  INFO 37532 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+2025-06-19T16:07:48.701+02:00  INFO 37532 --- [restartedMain] d.h.f.e.EfussgaengerzoneApplication      : Started EfussgaengerzoneApplication in 2.295 seconds (process running for 3.054)
+2025-06-19T16:07:48.976+02:00  INFO 37532 --- [RMI TCP Connection(1)-192.168.0.111] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-06-19T16:07:48.976+02:00  INFO 37532 --- [RMI TCP Connection(1)-192.168.0.111] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-06-19T16:07:48.979+02:00  INFO 37532 --- [RMI TCP Connection(1)-192.168.0.111] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2025-06-19T16:14:52.351+02:00  INFO 37532 --- [http-nio-8081-exec-6] d.h.f.e.domain.usecase.ShopBrowsing      : Anzahl gefundener Shops: 5
+2025-06-19T16:16:01.728+02:00  INFO 37532 --- [http-nio-8081-exec-8] d.h.f.e.d.usecase.OwnerRegistration      : Registrierungsversuch für Owner: mael@caffe.de
+2025-06-19T16:16:01.739+02:00  WARN 37532 --- [http-nio-8081-exec-8] d.h.f.e.d.usecase.OwnerRegistration      : Unsicheres Passwort bei Registrierung für Owner: mael@caffe.de
+2025-06-19 22:13:13 [main] INFO  d.h.f.e.EfussgaengerzoneApplicationTests - Starting EfussgaengerzoneApplicationTests using Java 21 with PID 12796 (started by adria in C:\Users\adria\Desktop\Code\ss25_se_fr_grp03)
+2025-06-19 22:13:13 [main] INFO  d.h.f.e.EfussgaengerzoneApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2025-06-19 22:13:17 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2025-06-19 22:13:17 [main] INFO  d.h.f.e.EfussgaengerzoneApplicationTests - Started EfussgaengerzoneApplicationTests in 5.311 seconds (process running for 11.012)
