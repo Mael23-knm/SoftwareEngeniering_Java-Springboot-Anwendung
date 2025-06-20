@@ -10,6 +10,7 @@ build:
   stage: build
   image: amazoncorretto:19-alpine-jdk
   script:
+    - ls -la
     - chmod +x ./mvnw
     - ./mvnw install --fail-at-end
   artifacts:
@@ -28,6 +29,7 @@ pages:
   image: amazoncorretto:19-alpine-jdk
   dependencies: []
   script:
+    - ls -la
     - apk add gettext
     - mkdir public
     - envsubst '$CI_PROJECT_NAME,$CI_COMMIT_TAG' < doc/index.html > public/index.html
