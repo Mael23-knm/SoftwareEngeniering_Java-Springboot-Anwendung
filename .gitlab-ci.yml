@@ -10,7 +10,7 @@ build:
   stage: deploy
   image: $BUILD_IMAGE
   script:
-    - ./mvnw clean build --fail-at-end
+    - ./mvnw clean install --fail-at-end
   artifacts:
     paths:
       - target/
