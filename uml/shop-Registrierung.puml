@@ -1,0 +1,19 @@
+@startuml
+actor Owner
+participant "RegisterShopController" as Controller
+participant "ShopService" as Service
+participant "ShopRepository" as Repository
+participant "OwnerService" as OwnerService
+database "Datenbank" as DB
+
+Owner -> Controller : sendet Registrierungsformular
+Controller -> Service : validateAndRegisterShop(shopDto)
+Service -> OwnerService : getOwnerById()
+OwnerService -> DB : SELECT * FROM owner WHERE id=...
+Service -> Repository : save(shop)
+Repository -> DB : INSERT INTO shop ...
+Service -> OwnerService : linkShopToOwner(shop, owner)
+OwnerService -> DB : UPDATE owner SET shop_id = ...
+Service -> Controller : Registrierung erfolgreich
+Controller -> Owner : Weiterleitung auf Erfolgsseite
+@enduml

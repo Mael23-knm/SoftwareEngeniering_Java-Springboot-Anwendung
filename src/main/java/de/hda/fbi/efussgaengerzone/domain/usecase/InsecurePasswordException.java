@@ -1,0 +1,7 @@
+package de.hda.fbi.efussgaengerzone.domain.usecase;
+
+public class InsecurePasswordException extends Exception {
+    public InsecurePasswordException(String message) {
+        super(message);
+    }
+}
