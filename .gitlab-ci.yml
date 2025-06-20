@@ -7,7 +7,7 @@ stages:
   - deploy
 
 build:
-  stage: deploy
+  stage: build
   image: $BUILD_IMAGE
   script:
     - ./mvnw clean install --fail-at-end
@@ -21,7 +21,7 @@ build:
       - .m2/repository
 
 pages:
-  stage: build
+  stage: deploy
   variables:
     GIT_STRATEGY: fetch
   image: $BUILD_IMAGE
