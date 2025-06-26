@@ -6,7 +6,7 @@ target/
 Termin1.md
 
 ### LOGS ###
-/logs
+logs/
 
 ### STS ###
 .apt_generated
