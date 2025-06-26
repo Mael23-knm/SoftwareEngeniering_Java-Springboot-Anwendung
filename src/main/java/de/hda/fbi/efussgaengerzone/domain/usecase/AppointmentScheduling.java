@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class AppointmentScheduling {
@@ -28,12 +29,12 @@ public class AppointmentScheduling {
 
     public void makeAppointment(UUID shopId, Appointment appointment) {
         LOG.debug("makeAppointment() aufgerufen mit Shop-ID={} und Termin={}", shopId, appointment);
-
+        appointmentRepository.save(shopId, appointment);
     }
 
     public void deleteAppointment(UUID shopId, UUID appointmentId) {
         LOG.debug("deleteAppointment() aufgerufen mit Shop-ID={} und Termin-ID={}", shopId, appointmentId);
-
+        appointmentRepository.delete(shopId, appointmentId);
     }
 
     public Optional<Appointment> findNextAppointment(UUID shopId) {
@@ -45,7 +46,16 @@ public class AppointmentScheduling {
     public Collection<Appointment> searchAppointments(UUID shopId, Set<AppointmentFilter> filters) {
         LOG.debug("searchAppointments() aufgerufen für Shop-ID={} mit Filtern={}", shopId, filters);
 
-        return List.of();
+        Collection<Appointment> allAppointments = appointmentRepository.findForShopId(shopId);
+
+        if (filters == null || filters.isEmpty()) {
+            return allAppointments;
+        }
+
+        return allAppointments.stream()
+                .filter(appointment -> filters.stream()
+                        .allMatch(filter -> filter.test(appointment)))
+                .collect(Collectors.toList());
     }
 
     public List<LocalTime> availableDatesOnDay(UUID shopId, DayOfWeek dayOfWeek) throws ShopNotFoundException {
