@@ -2,6 +2,7 @@ package de.hda.fbi.efussgaengerzone.domain.usecase;
 
 import de.hda.fbi.efussgaengerzone.domain.model.appointment.Appointment;
 import de.hda.fbi.efussgaengerzone.domain.model.appointment.AppointmentFilter;
+import de.hda.fbi.efussgaengerzone.domain.model.appointment.AppointmentFilterToday;
 import de.hda.fbi.efussgaengerzone.domain.model.appointment.AppointmentRepository;
 import de.hda.fbi.efussgaengerzone.domain.model.shop.ShopRepository;
 import org.slf4j.Logger;
@@ -40,7 +41,11 @@ public class AppointmentScheduling {
     public Optional<Appointment> findNextAppointment(UUID shopId) {
         LOG.debug("findNextAppointment() aufgerufen für Shop-ID={}", shopId);
 
-        return Optional.empty();
+        Collection<Appointment> allAppointments = appointmentRepository.findForShopId(shopId);
+
+        return allAppointments.stream()
+                .filter(AppointmentFilterToday.INSTANCE)
+                .min(Comparator.comparing(Appointment::dateTime));
     }
 
     public Collection<Appointment> searchAppointments(UUID shopId, Set<AppointmentFilter> filters) {
