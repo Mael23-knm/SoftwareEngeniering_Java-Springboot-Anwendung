@@ -175,7 +175,7 @@ public class Startup {
         final Collection<Appointment> coffeeShopAppointments = List.of(
                 new Appointment(UUID.randomUUID(), CUSTOMER_1, VideoMessenger.SKYPE, "wwod", LocalDateTime.now().minus(7, ChronoUnit.DAYS), Duration.ofMinutes(30)),
                 new Appointment(UUID.randomUUID(), CUSTOMER_2, VideoMessenger.ZOOM, "MEETING-1", LocalDateTime.now().minus(2, ChronoUnit.DAYS), Duration.ofMinutes(15)),
-                new Appointment(UUID.randomUUID(), CUSTOMER_1, VideoMessenger.SKYPE, "wwod", LocalDateTime.now(), Duration.ofMinutes(15)),
+                new Appointment(UUID.randomUUID(), CUSTOMER_1, VideoMessenger.SKYPE, "wwod", LocalDateTime.now().plus(4, ChronoUnit.HOURS), Duration.ofMinutes(15)),
                 new Appointment(UUID.randomUUID(), CUSTOMER_3, VideoMessenger.ZOOM, "w.wein", LocalDateTime.now().plus(3, ChronoUnit.HOURS), Duration.ofMinutes(15)),
                 new Appointment(UUID.randomUUID(), CUSTOMER_4, VideoMessenger.TELEGRAM, "H.Berg", LocalDateTime.now().plus(2, ChronoUnit.DAYS), Duration.ofMinutes(30)),
                 new Appointment(UUID.randomUUID(), CUSTOMER_1, VideoMessenger.SKYPE, "wwod", LocalDateTime.now().plus(7, ChronoUnit.DAYS), Duration.ofMinutes(30)),
