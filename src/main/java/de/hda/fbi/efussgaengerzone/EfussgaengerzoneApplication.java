@@ -2,6 +2,7 @@ package de.hda.fbi.efussgaengerzone;
 
 import com.samskivert.mustache.Mustache;
 import com.samskivert.mustache.Template;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -29,6 +30,9 @@ class LayoutAdvice {
         this.compiler = compiler;
     }
 
+    @Value("${info.app.version}")
+    public String version;
+
     @ModelAttribute("title")
     public Mustache.Lambda menu(@ModelAttribute Layout layout) {
         return (frag, out) ->
@@ -38,6 +42,11 @@ class LayoutAdvice {
     @ModelAttribute("layout")
     public Mustache.Lambda layout(Map<String, Object> model) {
         return new Layout(compiler);
+    }
+
+    @ModelAttribute("version")
+    public String version() {
+        return version;
     }
 }
 
